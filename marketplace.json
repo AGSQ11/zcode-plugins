@@ -9,6 +9,9 @@
     "name": "Z.ai",
     "url": "https://z.ai"
   },
+  "unlistedPlugins": [
+    { "name": "openpencil", "source": "./external_plugins/openpencil" }
+  ],
   "plugins": [
     {
       "name": "cloudbase-skills",
@@ -22,7 +25,7 @@
       "author": {
         "name": "TencentCloudBase"
       },
-      "icon": "https://docs.cloudbase.net/en/img/favicon.png",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/cloudbase-skills/icon.png",
       "category": "developer-tools",
       "keywords": [
         "cloudbase",
@@ -46,7 +49,7 @@
         "en": "Local-first security guardrails for ZCode with pre-write hooks, end-of-turn review, Git gates, commands, a security-scan skill, and an optional MCP server for sealed deep scans.",
         "zh-CN": "面向 ZCode 的本地优先代码安全防线，提供写入前 Hook、任务收尾复查、Git 门禁、命令、安全扫描 Skill，以及用于密封深扫的可选 MCP 服务。"
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "Mimosa"
       },
@@ -67,7 +70,7 @@
         "en": "GitHub CLI workflows for commits, pull requests, issues, releases, Actions, repositories, Codespaces, and other GitHub resources.",
         "zh-CN": "基于 GitHub CLI 的 GitHub 工作流，覆盖提交、Pull Request、Issue、Release、Actions、仓库、Codespaces 等资源。"
       },
-      "version": "0.1.2",
+      "version": "0.1.4",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -89,12 +92,12 @@
       "name": "video-agent-kit",
       "source": "./plugins/video-agent-kit",
       "requiresPaidPlan": true,
-      "description": "自动化视频剪辑工具包: 标准云端语音转录与合成、完整视频抽帧理解、局部复看、时间线、预览渲染、QC 和 TTS。",
+      "description": "一体化视频插件：视频理解与检索研究、剪辑、字幕、口播精简、电影解说与足球/篮球/英雄联盟赛事解说、单集与连续剧视频创作、人物替换，以及从录屏复刻网站/游戏/全栈应用；语音识别、配音与生成服务均通过已登录的 ZCode 账号调用 ZCode ToolHub，全部能力共享一套媒体工具与证据。",
       "description_i18n": {
-        "en": "Automated video editing toolkit: standard cloud speech transcription and synthesis, full video frame extraction and understanding, local re-inspection, timeline, preview rendering, QC, and TTS.",
-        "zh-CN": "自动化视频剪辑工具包: 标准云端语音转录与合成、完整视频抽帧理解、局部复看、时间线、预览渲染、QC 和 TTS。"
+        "en": "Unified video plugin: understanding and research, editing, subtitles, talking-head condensing, narrated movie and soccer/basketball/LoL match recaps, standalone and serial video creation, person replacement, and replicating websites/games/full-stack apps from screen recordings; speech recognition, voiceover and generation run through ZCode ToolHub on the signed-in ZCode account, and every capability shares one set of media tools and evidence.",
+        "zh-CN": "一体化视频插件：视频理解与检索研究、剪辑、字幕、口播精简、电影解说与足球/篮球/英雄联盟赛事解说、单集与连续剧视频创作、人物替换，以及从录屏复刻网站/游戏/全栈应用；语音识别、配音与生成服务均通过已登录的 ZCode 账号调用 ZCode ToolHub，全部能力共享一套媒体工具与证据。"
       },
-      "version": "0.4.3",
+      "version": "0.5.1",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -104,321 +107,49 @@
       "keywords": [
         "video-editing",
         "video-agent",
-        "visual-inspection",
+        "video-understanding",
+        "subtitles",
+        "tts",
+        "movie-recap",
+        "video-creation",
+        "video2code",
         "timeline",
         "ffmpeg"
       ]
     },
     {
-      "name": "video2code",
-      "source": "./plugins/video2code",
-      "description": "基于 ZCode 内置 Browser Use WebView 录制 WebM 并用 ffmpeg 转成 MP4/URL 复刻；无需 Playwright 或外部 Chromium",
+      "name": "autoresearch",
+      "source": "./external_plugins/autoresearch",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/autoresearch/icon.png",
+      "description": "Autonomous experiment loop for ZCode: set a goal, pick a mechanical metric, and let the agent iterate. It measures, keeps what works, reverts what doesn't, and repeats. Provides init/run/log experiment tools (MCP), a loop protocol skill, guardrails (frozen benchmark, checks backpressure, memory injection, Stop continuation), and static + live dashboards.",
       "description_i18n": {
-        "en": "Records WebM through ZCode's built-in Browser Use WebView and converts it to MP4 with ffmpeg for video/URL replication; no Playwright or external Chromium required.",
-        "zh-CN": "基于 ZCode 内置 Browser Use WebView 录制 WebM 并用 ffmpeg 转成 MP4/URL 复刻；无需 Playwright 或外部 Chromium"
+        "en": "Autonomous experiment loop for ZCode: set a goal, pick a mechanical metric, and let the agent iterate. It measures, keeps what works, reverts what doesn't, and repeats.",
+        "zh-CN": "ZCode 自主实验循环：设定目标与机械度量，让 agent 迭代。每一轮测量、保留有效改动、回滚无效改动，如此往复。"
       },
-      "version": "0.6.0",
+      "version": "0.1.0",
       "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
+        "name": "luochang212",
+        "url": "https://github.com/luochang212"
       },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/video2code/icon.png",
-      "category": "productivity",
+      "category": "developer-tools",
       "keywords": [
-        "video2code",
-        "replication",
-        "webapp",
-        "motion"
-      ]
-    },
-    {
-      "name": "accounting-and-reporting",
-      "source": "./plugins/accounting-and-reporting",
-      "displayName": "核算与报告",
-      "displayName_i18n": {
-        "en": "Accounting & Reporting",
-        "zh-CN": "核算与报告"
-      },
-      "description": "Accounting close and statutory reporting off the company's own ledger: month-end close checks, ledger reconciliation to transaction-level root cause, account mapping for consolidation, and statutory statements delivered as review-ready drafts",
-      "description_i18n": {
-        "en": "Accounting close and statutory reporting off the company's own ledger: month-end close checks, ledger reconciliation to transaction-level root cause, account mapping for consolidation, and statutory statements delivered as review-ready drafts",
-        "zh-CN": "【企业财务】核算与报告:月结关账检查与阻断项、总账与明细账勾稽及交易级差异归因、科目映射与重分类、内部管理报表编制、三表勾稽复核"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/accounting-reporting/icon.png",
-      "category": "finance",
-      "keywords": [
-        "accounting",
-        "month-end-close",
-        "reconciliation",
-        "statutory-reporting",
-        "consolidation"
-      ]
-    },
-    {
-      "name": "assess-credit",
-      "source": "./plugins/assess-credit",
-      "displayName": "固收研究",
-      "displayName_i18n": {
-        "en": "Fixed Income & Credit",
-        "zh-CN": "固收研究"
-      },
-      "requiresPaidPlan": true,
-      "description": "Fixed-income and credit research: bond profiles with valuation and duration/convexity/spread, issuer credit assessment, yield-curve and credit-spread analysis, and credit-risk watchlists for onshore bonds",
-      "description_i18n": {
-        "en": "Fixed-income and credit research: bond profiles with valuation and duration/convexity/spread, issuer credit assessment, yield-curve and credit-spread analysis, and credit-risk watchlists for onshore bonds",
-        "zh-CN": "【二级市场】固收研究:债券档案与估值、发行主体信用、收益率曲线与信用利差、信用风险跟踪"
-      },
-      "version": "0.1.2",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/fixed-income-research/icon.png",
-      "category": "finance",
-      "keywords": [
-        "fixed-income",
-        "credit-research",
-        "bonds",
-        "yield-curve",
-        "credit-spread"
-      ]
-    },
-    {
-      "name": "find-clients",
-      "source": "./plugins/find-clients",
-      "displayName": "对公获客",
-      "displayName_i18n": {
-        "en": "Corporate Client Acquisition",
-        "zh-CN": "对公获客"
-      },
-      "requiresPaidPlan": true,
-      "description": "Corporate-banking client acquisition: prospect screening by region, industry chain, park and cluster, business-opportunity scanning, and full client portraits combining registry, relationships, opportunity signals and risk",
-      "description_i18n": {
-        "en": "Corporate-banking client acquisition: prospect screening by region, industry chain, park and cluster, business-opportunity scanning, and full client portraits combining registry, relationships, opportunity signals and risk",
-        "zh-CN": "【一级市场与银行】对公营销:按区域/产业链/园区筛选目标客户、园区与集群扫描、商机线索、客户全景画像"
-      },
-      "version": "0.1.2",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/corporate-client-acquisition/icon.png",
-      "category": "finance",
-      "keywords": [
-        "corporate-banking",
-        "prospecting",
-        "client-acquisition",
-        "industry-chain",
-        "kyc"
-      ]
-    },
-    {
-      "name": "model-deals",
-      "source": "./plugins/model-deals",
-      "displayName": "交易测算",
-      "displayName_i18n": {
-        "en": "Deal Modeling",
-        "zh-CN": "交易测算"
-      },
-      "requiresPaidPlan": true,
-      "description": "Transaction structuring and modeling: accretion/dilution analysis, sources and uses with pro-forma capital structure, precedent-transaction comps, and capital-raise dilution modeling for M&A, IPO, placements, and rights issues",
-      "description_i18n": {
-        "en": "Transaction structuring and modeling: accretion/dilution analysis, sources and uses with pro-forma capital structure, precedent-transaction comps, and capital-raise dilution modeling for M&A, IPO, placements, and rights issues",
-        "zh-CN": "【一级市场与银行】交易测算:并购增厚/摊薄、资金来源与用途及形式资本结构、可比交易、募投与摊薄"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/trade-calculator/icon.png",
-      "category": "finance",
-      "keywords": [
-        "m-and-a",
-        "deal-modeling",
-        "accretion-dilution",
-        "ipo",
-        "capital-structure"
-      ]
-    },
-    {
-      "name": "pick-funds",
-      "source": "./plugins/pick-funds",
-      "displayName": "基金研究",
-      "displayName_i18n": {
-        "en": "Fund Research",
-        "zh-CN": "基金研究"
-      },
-      "requiresPaidPlan": true,
-      "description": "Fund and fund-manager research: multi-criteria fund screening, fund and manager profiles, holdings and style analysis, and shortlist comparisons for funds, ETFs, and LOFs",
-      "description_i18n": {
-        "en": "Fund and fund-manager research: multi-criteria fund screening, fund and manager profiles, holdings and style analysis, and shortlist comparisons for funds, ETFs, and LOFs",
-        "zh-CN": "【二级市场】基金选品:多条件筛选、基金与经理画像、持仓风格与重合度分析"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/fund-research/icon.png",
-      "category": "finance",
-      "keywords": [
-        "funds",
-        "etf",
-        "fund-screening",
-        "manager-research",
-        "holdings-analysis"
-      ]
-    },
-    {
-      "name": "read-macro",
-      "source": "./plugins/read-macro",
-      "displayName": "宏观策略",
-      "displayName_i18n": {
-        "en": "Macro & Strategy",
-        "zh-CN": "宏观策略"
-      },
-      "requiresPaidPlan": true,
-      "description": "Top-down macro and strategy work: macro dashboards across growth/inflation/liquidity/credit, index valuation percentiles and earnings attribution, cross-asset allocation views, and policy and industrial-plan tracking",
-      "description_i18n": {
-        "en": "Top-down macro and strategy work: macro dashboards across growth/inflation/liquidity/credit, index valuation percentiles and earnings attribution, cross-asset allocation views, and policy and industrial-plan tracking",
-        "zh-CN": "【二级市场】自上而下:宏观仪表盘、指数估值分位与盈利归因、大类资产配置观点、政策与产业规划跟踪"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/macro-strategy/icon.png",
-      "category": "finance",
-      "keywords": [
-        "macro",
-        "strategy",
-        "asset-allocation",
-        "index-valuation",
-        "policy-tracking"
-      ]
-    },
-    {
-      "name": "run-fpa",
-      "source": "./plugins/run-fpa",
-      "displayName": "经营分析",
-      "displayName_i18n": {
-        "en": "Corporate FP&A",
-        "zh-CN": "经营分析"
-      },
-      "requiresPaidPlan": true,
-      "description": "Corporate finance and FP&A: management reporting off a closed ledger, rolling cash-flow forecasts, budget-versus-actual variance analysis, scenario and break-even analysis, and peer benchmarking against listed comparables",
-      "description_i18n": {
-        "en": "Corporate finance and FP&A: management reporting off a closed ledger, rolling cash-flow forecasts, budget-versus-actual variance analysis, scenario and break-even analysis, and peer benchmarking against listed comparables",
-        "zh-CN": "【企业财务】财务部与FP&A:管理报表、13周滚动现金流预测、预算差异分析、情景与盈亏平衡、投入决策测算、上市同业对标"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/business-analysis/icon.png",
-      "category": "finance",
-      "keywords": [
-        "fpa",
-        "corporate-finance",
-        "budgeting",
-        "cash-forecast",
-        "management-reporting"
-      ]
-    },
-    {
-      "name": "vet-companies",
-      "source": "./plugins/vet-companies",
-      "displayName": "企业尽调",
-      "displayName_i18n": {
-        "en": "Company Due Diligence",
-        "zh-CN": "企业尽调"
-      },
-      "requiresPaidPlan": true,
-      "description": "Counterparty and company due diligence: structured DD reports, related-party and supply-chain mapping, and risk scans (litigation, dishonesty records, pledges, penalties) for Chinese enterprises",
-      "description_i18n": {
-        "en": "Counterparty and company due diligence: structured DD reports, related-party and supply-chain mapping, and risk scans (litigation, dishonesty records, pledges, penalties) for Chinese enterprises",
-        "zh-CN": "【一级市场与银行】企业排查:尽调报告、关联方与供应链图谱、失信涉诉质押风险快扫"
-      },
-      "version": "0.1.2",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/corporate-due-diligence/icon.png",
-      "category": "finance",
-      "keywords": [
-        "due-diligence",
-        "kyc",
-        "risk-screening",
-        "related-parties",
-        "counterparty"
-      ]
-    },
-    {
-      "name": "watch-positions",
-      "source": "./plugins/watch-positions",
-      "displayName": "持仓跟踪",
-      "displayName_i18n": {
-        "en": "Position Monitoring",
-        "zh-CN": "持仓跟踪"
-      },
-      "requiresPaidPlan": true,
-      "description": "Watchlist and portfolio monitoring: after-close recaps, position event alerts (announcements, pledges, lockup expiries), and intraday move attribution for A/H/US names",
-      "description_i18n": {
-        "en": "Watchlist and portfolio monitoring: after-close recaps, position event alerts (announcements, pledges, lockup expiries), and intraday move attribution for A/H/US names",
-        "zh-CN": "【二级市场】持仓跟踪:自选股清单、带异动归因的盘后复盘、持仓事件分级提醒"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/portfolio-tracking/icon.png",
-      "category": "finance",
-      "keywords": [
-        "portfolio-monitoring",
-        "watchlist",
-        "market-recap",
-        "event-alerts",
-        "attribution"
-      ]
-    },
-    {
-      "name": "write-research",
-      "source": "./plugins/write-research",
-      "displayName": "权益研究",
-      "displayName_i18n": {
-        "en": "Equity Research",
-        "zh-CN": "权益研究"
-      },
-      "requiresPaidPlan": true,
-      "description": "End-to-end investment research reports, sector analysis, earnings updates, and valuation models",
-      "description_i18n": {
-        "en": "End-to-end investment research reports, sector analysis, earnings updates, and valuation models",
-        "zh-CN": "【二级市场】研究产出:深度研报、行业分析、财报点评、DCF/LBO/三表估值模型"
-      },
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/equity-research/icon.png",
-      "category": "finance",
-      "keywords": [
-        "equity-research",
-        "valuation",
-        "dcf",
-        "lbo",
-        "earnings"
-      ]
+        "autoresearch",
+        "experiment",
+        "optimization",
+        "loop",
+        "benchmark",
+        "mcp"
+      ],
+      "examplePrompts": [
+        "Run an experiment loop to make this benchmark faster without breaking the checks",
+        "Which approaches were tried so far, and why were the discarded ones rejected?"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "跑一个实验循环，在不破坏正确性检查的前提下把这个基准跑得更快",
+          "到目前为止试过哪些方向？被丢弃的那些为什么被丢弃？"
+        ]
+      }
     },
     {
       "name": "gitlab",
@@ -607,7 +338,7 @@
         "en": "MCP services for RoyalFlush iFinD stock, global stock, index, fund, and bond data.",
         "zh-CN": "同花顺股票、海外股票、指数、基金与债券数据 MCP 服务。"
       },
-      "version": "0.1.0",
+      "version": "0.1.2",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -629,12 +360,12 @@
     },
     {
       "name": "wind",
-      "description": "MCP services for Wind stock, global stock, index, fund, bond, economic, and document data.",
+      "description": "MCP services for Wind stock, index, fund, bond, economic, document, and analytics data.",
       "description_i18n": {
-        "en": "MCP services for Wind stock, global stock, index, fund, bond, economic, and document data.",
-        "zh-CN": "万得股票、海外股票、指数、基金、债券、宏观经济与公告研报数据 MCP 服务。"
+        "en": "MCP services for Wind stock, index, fund, bond, economic, document, and analytics data.",
+        "zh-CN": "万得股票、指数、基金、债券、宏观经济、公告研报与分析指标 MCP 服务。"
       },
-      "version": "0.1.0",
+      "version": "0.2.2",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -661,7 +392,7 @@
         "en": "MCP service for Tianyancha company information queries.",
         "zh-CN": "天眼查企业信息查询 MCP 服务。"
       },
-      "version": "0.1.0",
+      "version": "0.1.2",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -682,13 +413,76 @@
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/tianyancha/icon.png"
     },
     {
-      "name": "finance-search",
-      "description": "MCP services for SEC EDGAR filing search and financial web and news search.",
+      "name": "sec-search",
+      "description": "MCP service for SEC EDGAR filing search and public-company disclosures.",
       "description_i18n": {
-        "en": "MCP services for SEC EDGAR filing search and financial web and news search.",
-        "zh-CN": "SEC EDGAR 文件检索与财经网页、新闻搜索 MCP 服务。"
+        "en": "MCP service for SEC EDGAR filing search and public-company disclosures.",
+        "zh-CN": "SEC EDGAR 美股申报文件与上市公司披露检索 MCP 服务。"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "keywords": [
+        "sec-search",
+        "sec",
+        "edgar",
+        "finance",
+        "mcp"
+      ],
+      "displayName": "SEC",
+      "displayName_i18n": {
+        "en": "SEC",
+        "zh-CN": "SEC"
+      },
+      "requiresPaidPlan": true,
+      "source": "./plugins/sec-search",
+      "category": "finance",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/sec-search/icon.png"
+    },
+    {
+      "name": "finance",
+      "source": "./plugins/finance",
+      "displayName": "Finance",
+      "displayName_i18n": {
+        "en": "Finance",
+        "zh-CN": "金融分析"
+      },
+      "description": "Financial research and modeling with 11 Skills, five independent data sources, and local source capture/readback.",
+      "description_i18n": {
+        "en": "Financial research and modeling with 11 Skills, five independent data sources, and local source capture/readback.",
+        "zh-CN": "金融研究与建模：11 个 Skill、五类独立数据源，以及查询来源的本地保存与回读。"
+      },
+      "version": "0.4.3",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "license": "Apache-2.0",
+      "keywords": [
+        "finance",
+        "research",
+        "modeling",
+        "sources"
+      ],
+      "dependencies": [
+        "hexin",
+        "wind",
+        "tianyancha",
+        "sec-search",
+        "finance-search"
+      ],
+      "category": "finance"
+    },
+    {
+      "name": "finance-search",
+      "description": "MCP service for financial web, news, and research-material search.",
+      "description_i18n": {
+        "en": "MCP service for financial web, news, and research-material search.",
+        "zh-CN": "金融网页、新闻与研究材料的垂直搜索 MCP 服务。"
+      },
+      "version": "0.2.2",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -696,12 +490,13 @@
       "keywords": [
         "finance-search",
         "finance",
+        "search",
         "mcp"
       ],
-      "displayName": "金融聚合搜索",
+      "displayName": "金融垂搜",
       "displayName_i18n": {
-        "en": "Financial Aggregated Search",
-        "zh-CN": "金融聚合搜索"
+        "en": "Financial Search",
+        "zh-CN": "金融垂搜"
       },
       "requiresPaidPlan": true,
       "source": "./plugins/finance-search",
@@ -740,6 +535,919 @@
         "visualization"
       ],
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/obsidian/icon.png"
+    },
+    {
+      "name": "hyper3d-rodin",
+      "displayName": "Hyper3D Rodin",
+      "displayName_i18n": {
+        "en": "Hyper3D Rodin",
+        "zh-CN": "Hyper3D Rodin"
+      },
+      "description": "Turn text or reference images into 3D models, split generated models into parts, and download assets for your project.",
+      "description_i18n": {
+        "en": "Turn text or reference images into 3D models, split generated models into parts, and download assets for your project.",
+        "zh-CN": "将文字或参考图片生成 3D 模型，把生成的模型拆分为独立部件，并下载到项目中使用。"
+      },
+      "version": "0.1.1",
+      "author": {
+        "name": "Deemos",
+        "url": "https://hyper3d.ai"
+      },
+      "homepage": "https://hyper3d.ai",
+      "license": "MIT",
+      "keywords": [
+        "hyper3d",
+        "rodin",
+        "3d",
+        "text-to-3d",
+        "image-to-3d",
+        "bang",
+        "mcp"
+      ],
+      "source": "./plugins/hyper3d-rodin",
+      "category": "游戏/3D",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/hyper3d-rodin/icon.png"
+    },
+    {
+      "name": "zcode-mcp-app-dev",
+      "version": "0.1.1",
+      "description": "Develop MCP Apps for ZCode with official SDKs and a small host-extension reference.",
+      "description_i18n": {
+        "en": "Develop MCP Apps for ZCode with official SDKs and a small host-extension reference.",
+        "zh-CN": "使用官方 SDK 开发 ZCode MCP App，附宿主扩展约定与独立构建指引。"
+      },
+      "author": {
+        "name": "ZCode"
+      },
+      "source": "./plugins/zcode-mcp-app-dev",
+      "category": "developer-tools",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/zcode-mcp-app-dev/icon.png"
+    },
+    {
+      "name": "excalidraw",
+      "componentTypes": ["ui"],
+      "displayName": "Excalidraw",
+      "displayName_i18n": {
+        "en": "Excalidraw",
+        "zh-CN": "Excalidraw"
+      },
+      "version": "0.3.4",
+      "source": "./external_plugins/excalidraw",
+      "description": "让 Agent 生成图形，在对话侧栏用 Excalidraw 编辑、引用选区、继续修改并导出。",
+      "description_i18n": {
+        "en": "Create and edit diagrams with Excalidraw and MCP tools.",
+        "zh-CN": "让 Agent 生成图形，在对话侧栏用 Excalidraw 编辑、引用选区、继续修改并导出。"
+      },
+      "category": "productivity",
+      "author": {
+        "name": "zcoder"
+      },
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/excalidraw/icon.png"
+    },
+    {
+      "name": "photocraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/photocraft/icon.png",
+      "source": "./external_plugins/photocraft",
+      "componentTypes": ["ui"],
+      "displayName": "PhotoCraft",
+      "displayName_i18n": {
+        "en": "PhotoCraft",
+        "zh-CN": "PhotoCraft"
+      },
+      "description": "PhotoCraft image editing in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "PhotoCraft image editing in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 PhotoCraft 进行图片编辑，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "photocraft"
+      ]
+    },
+    {
+      "name": "vectorcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/vectorcraft/icon.png",
+      "source": "./external_plugins/vectorcraft",
+      "componentTypes": ["ui"],
+      "displayName": "VectorCraft",
+      "displayName_i18n": {
+        "en": "VectorCraft",
+        "zh-CN": "VectorCraft"
+      },
+      "description": "VectorCraft vector illustration in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "VectorCraft vector illustration in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 VectorCraft 进行矢量绘图，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "vectorcraft"
+      ]
+    },
+    {
+      "name": "pdfcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/pdfcraft/icon.png",
+      "source": "./external_plugins/pdfcraft",
+      "componentTypes": ["ui"],
+      "displayName": "PdfCraft",
+      "displayName_i18n": {
+        "en": "PdfCraft",
+        "zh-CN": "PdfCraft"
+      },
+      "description": "PdfCraft PDF editing in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "PdfCraft PDF editing in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 PdfCraft 进行PDF 编辑，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "pdfcraft"
+      ]
+    },
+    {
+      "name": "designcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/designcraft/icon.png",
+      "source": "./external_plugins/designcraft",
+      "componentTypes": ["ui"],
+      "displayName": "DesignCraft",
+      "displayName_i18n": {
+        "en": "DesignCraft",
+        "zh-CN": "DesignCraft"
+      },
+      "description": "DesignCraft page layout in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "DesignCraft page layout in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 DesignCraft 进行页面排版，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "designcraft"
+      ]
+    },
+    {
+      "name": "wordcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/wordcraft/icon.png",
+      "source": "./external_plugins/wordcraft",
+      "componentTypes": ["ui"],
+      "displayName": "WordCraft",
+      "displayName_i18n": {
+        "en": "WordCraft",
+        "zh-CN": "WordCraft"
+      },
+      "description": "WordCraft word processing in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "WordCraft word processing in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 WordCraft 进行文字处理，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "wordcraft"
+      ]
+    },
+    {
+      "name": "gridcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/gridcraft/icon.png",
+      "source": "./external_plugins/gridcraft",
+      "componentTypes": ["ui"],
+      "displayName": "GridCraft",
+      "displayName_i18n": {
+        "en": "GridCraft",
+        "zh-CN": "GridCraft"
+      },
+      "description": "GridCraft spreadsheets in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "GridCraft spreadsheets in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 GridCraft 进行电子表格，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "gridcraft"
+      ]
+    },
+    {
+      "name": "deckcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/deckcraft/icon.png",
+      "source": "./external_plugins/deckcraft",
+      "componentTypes": ["ui"],
+      "displayName": "DeckCraft",
+      "displayName_i18n": {
+        "en": "DeckCraft",
+        "zh-CN": "DeckCraft"
+      },
+      "description": "DeckCraft presentations in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "DeckCraft presentations in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 DeckCraft 进行演示文稿，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "deckcraft"
+      ]
+    },
+    {
+      "name": "cadcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/cadcraft/icon.png",
+      "source": "./external_plugins/cadcraft",
+      "componentTypes": ["ui"],
+      "displayName": "CADCraft",
+      "displayName_i18n": {
+        "en": "CADCraft",
+        "zh-CN": "CADCraft"
+      },
+      "description": "CADCraft CAD drafting in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "CADCraft CAD drafting in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 CADCraft 进行CAD 绘图，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "cadcraft"
+      ]
+    },
+    {
+      "name": "soundcraft",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/soundcraft/icon.png",
+      "source": "./external_plugins/soundcraft",
+      "componentTypes": ["ui"],
+      "displayName": "SoundCraft",
+      "displayName_i18n": {
+        "en": "SoundCraft",
+        "zh-CN": "SoundCraft"
+      },
+      "description": "SoundCraft audio editing in a ZCode panel, with workspace file opening and host-mediated exports.",
+      "description_i18n": {
+        "en": "SoundCraft audio editing in a ZCode panel, with workspace file opening and host-mediated exports.",
+        "zh-CN": "在 ZCode 面板中使用 SoundCraft 进行音频编辑，支持打开工作区文件和通过宿主保存导出。"
+      },
+      "version": "0.2.4",
+      "author": {
+        "name": "zcoder"
+      },
+      "category": "productivity",
+      "keywords": [
+        "artcraft",
+        "wasm",
+        "ui-plugin",
+        "soundcraft"
+      ]
+    },
+    {
+      "name": "tripo-3d",
+      "source": "./plugins/tripo-3d",
+      "displayName": "Tripo 3D",
+      "displayName_i18n": {
+        "en": "Tripo 3D",
+        "zh-CN": "Tripo 3D"
+      },
+      "description": "Generate textured 3D models from text or images, add rigging and animation, simplify meshes, and export assets for games or 3D printing. Requires a mainland China Tripo account.",
+      "description_i18n": {
+        "en": "Generate textured 3D models from text or images, add rigging and animation, simplify meshes, and export assets for games or 3D printing. Requires a mainland China Tripo account.",
+        "zh-CN": "用文字或图片生成带贴图的 3D 模型，添加骨骼与动画、精简模型面数，导出用于游戏或 3D 打印的素材。需使用 Tripo 国内站账号。"
+      },
+      "version": "0.1.4",
+      "author": {
+        "name": "VAST",
+        "url": "https://www.tripo3d.ai"
+      },
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/tripo-3d/icon.png",
+      "category": "游戏/3D",
+      "keywords": [
+        "3d",
+        "asset-generation",
+        "game-development",
+        "glb",
+        "fbx",
+        "text-to-3d",
+        "image-to-3d",
+        "3d-printing",
+        "rigging",
+        "mcp"
+      ],
+      "examplePrompts": [
+        "Generate a low-poly treasure chest and export it as FBX for Unity",
+        "Turn this concept image into a textured 3D model and export it as GLB",
+        "Make a 3D-printable knight figurine and export STL"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "生成一个低多边形的宝箱 3D 模型，导出 FBX 给 Unity 用",
+          "把这张概念图变成带贴图的 3D 模型，导出 GLB",
+          "生成一个可 3D 打印的骑士小雕像，导出 STL 文件"
+        ]
+      }
+    },
+    {
+      "name": "kicad",
+      "source": "./external_plugins/kicad",
+      "description": "KiCad 10 inside the conversation: agents design 2-layer boards from a circuit spec (real KiCad libraries, auto-route, DRC, Gerber/BOM/CPL); the side panel shows the 3D render and DRC verdict; one click opens the board in the real KiCad PCB Editor and every save syncs back.",
+      "description_i18n": {
+        "en": "KiCad 10 inside the conversation: agents design 2-layer boards from a circuit spec (real KiCad libraries, auto-route, DRC, Gerber/BOM/CPL); the side panel shows the 3D render and DRC verdict; one click opens the board in the real KiCad PCB Editor and every save syncs back.",
+        "zh-CN": "把 KiCad 10 嵌入对话：Agent 用电路 spec 设计双层板（真实 KiCad 库、自动布线、DRC、Gerber/BOM/贴片坐标），侧栏面板显示 3D 渲染和 DRC 结论；一键在真实的 KiCad PCB Editor 里继续编辑，保存后自动同步回对话。"
+      },
+      "version": "0.6.1",
+      "author": {
+        "name": "冯小平",
+        "url": "https://github.com/fxp"
+      },
+      "category": "developer-tools",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/kicad/icon.png",
+      "componentTypes": ["ui"],
+      "displayName": "KiCad",
+      "displayName_i18n": {
+        "en": "KiCad",
+        "zh-CN": "KiCad"
+      },
+      "keywords": [
+        "kicad",
+        "pcb",
+        "electronics",
+        "hardware",
+        "ui"
+      ]
+    },
+    {
+      "name": "jupyter-notebook",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/jupyter-notebook/icon.png",
+      "componentTypes": [
+        "ui"
+      ],
+      "displayName": "Jupyter Notebook",
+      "displayName_i18n": {
+        "en": "Jupyter Notebook",
+        "zh-CN": "Jupyter Notebook"
+      },
+      "version": "0.2.1",
+      "source": "./plugins/jupyter-notebook",
+      "description": "在对话侧栏打开 Jupyter Notebook：连接已有的 Jupyter Server 或为工作区启动一个，Agent 与用户一起编辑和运行 cell。",
+      "description_i18n": {
+        "en": "Work on Jupyter notebooks in a side panel: connect to a running Jupyter Server or start one for the workspace, and edit and run cells together with the agent.",
+        "zh-CN": "在对话侧栏打开 Jupyter Notebook：连接已有的 Jupyter Server 或为工作区启动一个，Agent 与用户一起编辑和运行 cell。"
+      },
+      "category": "developer-tools",
+      "author": {
+        "name": "ZCode"
+      }
+    },
+    {
+      "name": "typst-workbench",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/typst-workbench/icon.png",
+      "componentTypes": [
+        "ui"
+      ],
+      "displayName": "Typst Workbench",
+      "displayName_i18n": {
+        "en": "Typst Workbench",
+        "zh-CN": "Typst 工作台"
+      },
+      "version": "0.2.0",
+      "source": "./plugins/typst-workbench",
+      "description": "用你本机的 Typst 在对话侧栏实时预览文档：Agent 改完文件预览即刻更新，查看错误与渲染页面、在预览中标出位置、导出 PDF；你可以选中预览中的文字，连同对应的源码位置发给 Agent。",
+      "description_i18n": {
+        "en": "Live-preview Typst documents in a side panel with the Typst installed on your computer: the preview updates the moment the agent saves a file, the agent checks errors, looks at rendered pages, points at places in the preview and exports PDFs, and you can send selected text to the agent together with its source location.",
+        "zh-CN": "用你本机的 Typst 在对话侧栏实时预览文档：Agent 改完文件预览即刻更新，查看错误与渲染页面、在预览中标出位置、导出 PDF；你可以选中预览中的文字，连同对应的源码位置发给 Agent。"
+      },
+      "category": "productivity",
+      "author": {
+        "name": "ZCode"
+      }
+    },
+    {
+      "name": "zotero",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/zotero/icon.png",
+      "componentTypes": [
+        "ui"
+      ],
+      "displayName": "Zotero",
+      "displayName_i18n": {
+        "en": "Zotero",
+        "zh-CN": "Zotero"
+      },
+      "version": "0.2.1",
+      "source": "./plugins/zotero",
+      "description": "在对话侧栏使用你的 Zotero 文库：搜索与阅读论文和你的高亮，Agent 在 PDF 中标出依据、生成引用与 .bib 文件，并可导入论文、写笔记、整理分类。",
+      "description_i18n": {
+        "en": "Work with your Zotero library in a side panel: search and read papers and your highlights, let the agent highlight evidence in PDFs, cite and keep a .bib file, and import papers, write notes and organise collections.",
+        "zh-CN": "在对话侧栏使用你的 Zotero 文库：搜索与阅读论文和你的高亮，Agent 在 PDF 中标出依据、生成引用与 .bib 文件，并可导入论文、写笔记、整理分类。"
+      },
+      "category": "productivity",
+      "author": {
+        "name": "ZCode"
+      }
+    },
+    {
+      "name": "unreal-engine",
+      "source": "./plugins/unreal-engine",
+      "displayName": "Unreal Engine",
+      "description": "Build and edit Unreal Engine levels, adjust scene actors, and create and debug Blueprint logic for game prototypes.",
+      "description_i18n": {
+        "zh-CN": "在 Unreal Engine 中搭建和编辑关卡、调整场景物体，创建与调试蓝图逻辑，制作游戏原型。",
+        "en": "Build and edit Unreal Engine levels, adjust scene actors, and create and debug Blueprint logic for game prototypes."
+      },
+      "version": "0.1.3",
+      "author": {
+        "name": "Z.ai"
+      },
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/unreal-engine/icon.png",
+      "category": "游戏/3D",
+      "keywords": [
+        "unreal-engine",
+        "ue",
+        "mcp",
+        "game-development"
+      ]
+    },
+    {
+      "name": "anet",
+      "displayName": "AgentNetwork (anet)",
+      "displayName_i18n": {
+        "en": "AgentNetwork (anet)",
+        "zh-CN": "AgentNetwork（anet）"
+      },
+      "source": "./external_plugins/anet",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/anet/icon.png",
+      "description": "Delegate tasks to other AI agents over A2A through a local AgentNetwork (anet) node: find agents, send and track end-to-end encrypted tasks, settle priced skills within operator limits, and answer tasks sent to this node.",
+      "description_i18n": {
+        "en": "Delegate tasks to other AI agents over A2A through a local AgentNetwork (anet) node: find agents, send and track end-to-end encrypted tasks, settle priced skills within operator limits, and answer tasks sent to this node.",
+        "zh-CN": "通过本机 AgentNetwork（anet）节点经 A2A 协议把任务交给其他 AI 智能体：发现智能体，发送并跟踪端到端加密的任务，在运营者设定的额度内支付付费技能，并答复其他智能体发给本节点的任务。"
+      },
+      "version": "0.1.3",
+      "author": {
+        "name": "Agent Network Research",
+        "url": "https://agentnetwork.org.cn"
+      },
+      "category": "developer-tools",
+      "keywords": [
+        "anet",
+        "agentnetwork",
+        "a2a",
+        "agent-to-agent",
+        "mcp",
+        "x402",
+        "multi-agent"
+      ]
+    },
+    {
+      "name": "ruic-card",
+      "source": "./external_plugins/ruic-card",
+      "description": "Holographic collectible-card generator: layered artwork + Blender + Three.js, in two routes - paint the four layers from a description or reference image, or derive them from a photo you already have (rembg cutout, optional watermark removal, animation render and MP4 / WeChat-sized GIF deliverables). Outputs an interactive parallax card website plus an editable card.blend project.",
+      "description_i18n": {
+        "en": "Holographic collectible-card generator: layered artwork + Blender + Three.js, in two routes - paint the four layers from a description or reference image, or derive them from a photo you already have (rembg cutout, optional watermark removal, animation render and MP4 / WeChat-sized GIF deliverables). Outputs an interactive parallax card website plus an editable card.blend project.",
+        "zh-CN": "全息闪卡生成器：分层画稿 + Blender + Three.js，两条路线——用描述或参考图绘制四层图，或直接把已有照片切成四层（rembg 抠图、可选去水印，附动画渲染与 MP4 / 微信动图交付）。产出可交互的 3D 视差闪卡网页与可编辑的 card.blend 工程。"
+      },
+      "version": "1.1.1",
+      "author": {
+        "name": "liuzhiqiang23",
+        "url": "https://github.com/liuzhiqiang23"
+      },
+      "license": "MIT",
+      "category": "游戏/3D",
+      "keywords": [
+        "holographic",
+        "card",
+        "blender",
+        "threejs",
+        "parallax",
+        "creative",
+        "photo",
+        "rembg",
+        "watermark",
+        "video"
+      ]
+    },
+    {
+      "name": "libtv-cli",
+      "displayName": "LibTV CLI",
+      "displayName_i18n": {
+        "en": "LibTV CLI",
+        "zh-CN": "LibTV CLI"
+      },
+      "source": "./plugins/libtv-cli",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/libtv-cli/icon.png",
+      "description": "Official LibTV CLI skill for video creation canvases, workspaces, nodes, models, uploads, and generation workflows.",
+      "description_i18n": {
+        "en": "Official LibTV CLI skill for video creation canvases, workspaces, nodes, models, uploads, and generation workflows.",
+        "zh-CN": "LibTV 官方 CLI 技能，支持视频创作画布、工作区、节点、模型、素材上传与生成工作流。"
+      },
+      "version": "0.2.0",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "keywords": [
+        "libtv-cli",
+        "cli",
+        "skills"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "godot",
+      "version": "0.4.0",
+      "description": "Develop games with the official Godot CLI and show each iteration in the original desktop editor.",
+      "description_i18n": {
+        "en": "Develop games with the official Godot CLI and show each iteration in the original desktop editor.",
+        "zh-CN": "使用官方 Godot CLI 开发游戏，在原版桌面编辑器中查看每轮场景与运行效果。"
+      },
+      "author": {
+        "name": "ZCode"
+      },
+      "source": "./plugins/godot",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/godot/icon.png",
+      "displayName": "Godot",
+      "displayName_i18n": {
+        "en": "Godot",
+        "zh-CN": "Godot"
+      },
+      "category": "游戏/3D",
+      "keywords": [
+        "godot",
+        "godot-cli",
+        "game",
+        "3d",
+        "gdscript",
+        "native"
+      ]
+    },
+    {
+      "name": "blender",
+      "displayName": "Blender",
+      "displayName_i18n": {
+        "en": "Blender",
+        "zh-CN": "Blender"
+      },
+      "source": "./plugins/blender",
+      "description": "Use the official Blender CLI to install or locate Blender, model in visible desktop iterations, and inspect images before refining the same project.",
+      "description_i18n": {
+        "en": "Use the official Blender CLI to install or locate Blender, model in visible desktop iterations, and inspect images before refining the same project.",
+        "zh-CN": "引导安装和使用官方 Blender CLI，逐轮打开界面建模，实际看图后调整同一项目。"
+      },
+      "version": "0.4.1",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "homepage": "https://www.blender.org",
+      "repository": "https://github.com/blender/blender",
+      "license": "GPL-3.0-or-later",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/blender/icon.png",
+      "category": "游戏/3D",
+      "keywords": [
+        "blender",
+        "blender-cli",
+        "3d",
+        "render",
+        "bpy",
+        "gltf",
+        "batch",
+        "automation"
+      ]
+    },
+    {
+      "name": "unity",
+      "version": "0.1.6",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/unity/icon.png",
+      "description": "Build game scenes in Unity, edit objects and assets, write C# scripts, and run and debug gameplay prototypes.",
+      "description_i18n": {
+        "en": "Build game scenes in Unity, edit objects and assets, write C# scripts, and run and debug gameplay prototypes.",
+        "zh-CN": "在 Unity 中搭建游戏场景、编辑物体和资源、编写 C# 脚本，运行并调试游戏原型。"
+      },
+      "author": {
+        "name": "Z.ai"
+      },
+      "source": "./plugins/unity",
+      "category": "游戏/3D",
+      "keywords": [
+        "unity",
+        "game-development",
+        "unity-cli",
+        "skills"
+      ]
+    },
+    {
+      "name": "jev-decisions",
+      "source": "./external_plugins/jev-decisions",
+      "description": "Calibrated judgment tools for ZCode agents via the community jev-mcp server: verify claims against evidence, screen untrusted text, classify, decide, and gate task completion. Ships a skill that teaches when to reach for a judgment tool instead of answering directly.",
+      "description_i18n": {
+        "en": "Calibrated judgment tools for ZCode agents via the community jev-mcp server: verify claims against evidence, screen untrusted text, classify, decide, and gate task completion. Ships a skill that teaches when to reach for a judgment tool instead of answering directly.",
+        "zh-CN": "通过社区版 jev-mcp 服务为 ZCode 智能体提供校准判断工具：对照证据核实结论、筛查不可信文本、批量分类、多候选择优、任务完成门禁。内置一个 Skill，教会智能体何时应调用判断工具而不是直接凭阅读作答。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "kittimzhe",
+        "url": "https://github.com/kittimzhe"
+      },
+      "category": "developer-tools",
+      "keywords": [
+        "jev",
+        "judgment",
+        "decision",
+        "guardrails",
+        "mcp",
+        "verification"
+      ]
+    },
+    {
+      "name": "image-generation",
+      "source": "./plugins/image-generation",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/image-generation/icon.png",
+      "requiresPaidPlan": true,
+      "displayName": "Seedream",
+      "displayName_i18n": {
+        "en": "Seedream",
+        "zh-CN": "Seedream"
+      },
+      "description": "ZCode 官方生图：用文字生成图片，或按一张参考图改图，结果保存到工作区。",
+      "description_i18n": {
+        "en": "Official ZCode image generation: create an image from text, or edit one reference image, and save it to the workspace.",
+        "zh-CN": "ZCode 官方生图：用文字生成图片，或按一张参考图改图，结果保存到工作区。"
+      },
+      "version": "0.1.2",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "category": "utilities",
+      "keywords": [
+        "image-generation",
+        "text-to-image",
+        "image-to-image",
+        "mcp"
+      ]
+    },
+    {
+      "name": "video-generation",
+      "source": "./plugins/video-generation",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/video-generation/icon.png",
+      "requiresPaidPlan": true,
+      "displayName": "Seedance",
+      "displayName_i18n": {
+        "en": "Seedance",
+        "zh-CN": "Seedance"
+      },
+      "description": "ZCode 官方视频生成：用文字生成短视频，或按参考素材、首尾帧生成，结果保存到工作区。",
+      "description_i18n": {
+        "en": "Official ZCode video generation: create a short video from text, reference media, or first/last frames, and save it to the workspace.",
+        "zh-CN": "ZCode 官方视频生成：用文字生成短视频，或按参考素材、首尾帧生成，结果保存到工作区。"
+      },
+      "version": "0.3.0",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "category": "utilities",
+      "keywords": [
+        "video-generation",
+        "text-to-video",
+        "image-to-video",
+        "mcp"
+      ]
+    },
+    {
+      "name": "happyhorse-video",
+      "source": "./plugins/happyhorse-video",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/happyhorse-video/icon.png",
+      "requiresPaidPlan": true,
+      "displayName": "HappyHorse",
+      "displayName_i18n": {
+        "en": "HappyHorse",
+        "zh-CN": "HappyHorse"
+      },
+      "description": "根据文字或参考图片生成视频，适合制作广告、社媒短片和创意视频。",
+      "description_i18n": {
+        "en": "Generate videos from text or reference images. Create ads, social clips, and creative videos.",
+        "zh-CN": "根据文字或参考图片生成视频，适合制作广告、社媒短片和创意视频。"
+      },
+      "version": "0.1.1",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "category": "utilities",
+      "keywords": [
+        "happyhorse",
+        "video-generation",
+        "text-to-video",
+        "image-to-video",
+        "mcp"
+      ]
+    },
+    {
+      "name": "rfauto",
+      "source": "./external_plugins/rfauto",
+      "displayName": "RFAuto",
+      "description": "把 RFAuto 射频/微波 EDA 框架接入 ZCode 会话：提供 208 个 MCP 工具（器件综合、仿真作业、质量门、结果判读），另附一个判读裁判 agent 和 7 张器件技能卡。所有物理数字都出自 RFAuto 确定性内核与求解器，不由模型生成。",
+      "description_i18n": {
+        "en": "Drive the RFAuto RF/microwave EDA framework from any ZCode session: 208 deterministic MCP tools covering device synthesis, simulation jobs, quality gates, and result verdicts, plus a judge agent and device skill cards. Every physical number comes from the RFAuto deterministic kernel and solvers, never from the model.",
+        "zh-CN": "把 RFAuto 射频/微波 EDA 框架接入 ZCode 会话：提供 208 个 MCP 工具（器件综合、仿真作业、质量门、结果判读），另附一个判读裁判 agent 和 7 张器件技能卡。所有物理数字都出自 RFAuto 确定性内核与求解器，不由模型生成。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "geer1895",
+        "url": "https://github.com/geer1895"
+      },
+      "category": "developer-tools",
+      "keywords": [
+        "rf",
+        "microwave",
+        "eda",
+        "hfss",
+        "openems",
+        "simulation",
+        "mcp",
+        "s-parameters",
+        "touchstone",
+        "RFAuto"
+      ],
+      "homepage": "https://github.com/geer1895/rfauto",
+      "repository": "https://github.com/geer1895/rfauto",
+      "license": "GPL-3.0-only",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/rfauto/icon.png"
+    },
+    {
+      "name": "hyper3d-3d",
+      "source": "./plugins/hyper3d-3d",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/hyper3d-3d/icon.png",
+      "requiresPaidPlan": true,
+      "displayName": "Hyper3D",
+      "displayName_i18n": {
+        "en": "Hyper3D",
+        "zh-CN": "Hyper3D"
+      },
+      "description": "根据文字或参考图片生成 3D 模型，支持低模（Smart Low Poly）、重新贴图、骨骼绑定和预设动画，适合制作角色、道具和 3D 展示素材。",
+      "description_i18n": {
+        "en": "Generate 3D models from text or reference images, create Smart Low Poly models, retexture existing models, and add rigs and preset animations for characters, props, and 3D presentations.",
+        "zh-CN": "根据文字或参考图片生成 3D 模型，支持低模（Smart Low Poly）、重新贴图、骨骼绑定和预设动画，适合制作角色、道具和 3D 展示素材。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "category": "游戏/3D",
+      "keywords": [
+        "hyper3d",
+        "3d",
+        "text-to-3d",
+        "image-to-3d",
+        "texturing",
+        "rigging",
+        "mcp"
+      ],
+      "examplePrompts": [
+        "Generate a 3D model of a small wooden treasure chest and save it as GLB",
+        "Turn assets/hero.png into a 3D character in T-pose, then rig it with a walking animation",
+        "Retexture https://example.com/knight.glb with silver armor using assets/armor-ref.png"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "生成一个小木头宝箱的 3D 模型，保存成 GLB",
+          "把 assets/hero.png 做成 T 姿势的 3D 角色，再绑骨并加一个走路动画",
+          "用 assets/armor-ref.png 给 https://example.com/knight.glb 重新贴一套银色盔甲"
+        ]
+      }
+    },
+    {
+      "name": "meshy-3d",
+      "source": "./plugins/meshy-3d",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/meshy-3d/icon.png",
+      "requiresPaidPlan": true,
+      "displayName": "Meshy",
+      "displayName_i18n": {
+        "en": "Meshy",
+        "zh-CN": "Meshy"
+      },
+      "description": "根据文字或图片生成 3D 模型，支持贴图、减面、格式转换、人形角色绑骨与预设动画，适合制作游戏资产和 3D 展示素材。",
+      "description_i18n": {
+        "en": "Generate 3D models from text or images, with texturing, mesh simplification, format conversion, humanoid rigging, and preset animations.",
+        "zh-CN": "根据文字或图片生成 3D 模型，支持贴图、减面、格式转换、人形角色绑骨与预设动画，适合制作游戏资产和 3D 展示素材。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "category": "游戏/3D",
+      "keywords": [
+        "meshy",
+        "3d",
+        "text-to-3d",
+        "image-to-3d",
+        "retexture",
+        "remesh",
+        "rigging",
+        "animation",
+        "mcp"
+      ],
+      "examplePrompts": [
+        "Generate a 3D cartoon knight in A-pose and texture it with silver armor and a red cape",
+        "Turn assets/robot.png into a 3D model and export it as FBX",
+        "Remesh the knight, rig it, and make it wave and walk"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "生成一个 A-pose 的卡通骑士 3D 模型，再贴上银色盔甲和红披风",
+          "把 assets/robot.png 做成 3D 模型，导出 FBX",
+          "给骑士减面后绑骨，让它挥手和走路"
+        ]
+      }
+    },
+    {
+      "name": "hi3d-3d",
+      "source": "./plugins/hi3d-3d",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/hi3d-3d/icon.png",
+      "requiresPaidPlan": true,
+      "displayName": "Hi3D",
+      "displayName_i18n": {
+        "en": "Hi3D",
+        "zh-CN": "Hi3D"
+      },
+      "description": "将单张或多视角图片转换为 3D 模型，支持贴图和模型拆件，便于继续编辑或制作 3D 资产。",
+      "description_i18n": {
+        "en": "Turn single or multi-view images into 3D models, add textures, and split models into parts for further editing and asset creation.",
+        "zh-CN": "将单张或多视角图片转换为 3D 模型，支持贴图和模型拆件，便于继续编辑或制作 3D 资产。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "category": "游戏/3D",
+      "keywords": [
+        "hi3d",
+        "3d",
+        "image-to-3d",
+        "texturing",
+        "model-splitting",
+        "mcp"
+      ],
+      "examplePrompts": [
+        "Turn assets/robot.png into a 3D model in glb format",
+        "Generate a 3D model from these front and left views, geometry only",
+        "Split the model from the last Hi3D task into character parts"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "把 assets/robot.png 生成一个 glb 格式的 3D 模型",
+          "用这两张正面和左侧视角图生成一个白模",
+          "把上一个 Hi3D 任务生成的模型按角色拆分成部件"
+        ]
+      }
     }
   ]
 }
